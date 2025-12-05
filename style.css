@@ -1,0 +1,147 @@
+/* Basic Reset and Global Styles */
+body {
+    background-color: #000; /* Dark background */
+    color: #fff;
+    font-family: Arial, sans-serif;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 20px;
+    margin: 0;
+}
+
+/* Main Table Container - CSS Grid is Key! */
+.periodic-table {
+    display: grid;
+    /* Create an 18-column grid with equal-sized cells */
+    grid-template-columns: repeat(18, 1fr);
+    gap: 3px; /* Small gap between elements */
+    width: 95vw; /* Use a large percentage of the viewport width */
+    max-width: 1200px;
+}
+
+/* Base style for a row (though the main container handles the 18 columns) */
+.row {
+    display: contents; /* Allows child elements to place themselves in the parent grid */
+}
+
+/* Base style for all element boxes */
+.element {
+    aspect-ratio: 1 / 1; /* Make the cells square */
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    font-size: 14px;
+    font-weight: bold;
+    border-radius: 4px;
+    cursor: default;
+    position: relative;
+    padding: 5px;
+    box-sizing: border-box; /* Include padding in the element's total width and height */
+}
+
+/* Style to display the Atomic Number (data-atomic) */
+.element::before {
+    content: attr(data-atomic); /* Get value from data-atomic attribute */
+    position: absolute;
+    top: 2px;
+    left: 4px;
+    font-size: 8px;
+    font-weight: normal;
+}
+
+/* Spacers to create the gaps in the grid */
+.spacer {
+    /* The spacer for columns 2-17 in the first row (16 columns wide) */
+    grid-column: span 16;
+}
+
+.col-2-17 {
+    grid-column: 2 / span 16;
+}
+
+/* The spacer for columns 3-12 in rows 2 and 3 (10 columns wide) */
+.col-3-12 {
+    grid-column: 3 / span 10;
+}
+
+
+/* --- Element Group Coloring --- */
+
+/* Group 1: Alkali Metals (excluding H) - Blue */
+.alkali-metal { background-color: #3b5998; }
+.nonmetal-h { background-color: #4CAF50; } /* Hydrogen is a special case */
+
+/* Group 2: Alkaline Earth Metals - Purple */
+.alkaline-earth-metal { background-color: #800080; }
+
+/* Groups 3-12: Transition Metals - Red */
+.transition-metal { background-color: #c0392b; }
+
+/* Groups 13-16: Main Group/Post-Transition/Metalloids/Nonmetals */
+.post-transition-metal { background-color: #ff9800; } /* Orange/Yellow-Orange */
+.metalloid { background-color: #4CAF50; } /* Green */
+.nonmetal-c { background-color: #03A9F4; } /* Light Blue/Cyan (Other nonmetals) */
+.unknown { background-color: #ff9800; } /* Post-Transition/Unknown */
+
+/* Group 17: Halogens - Light Green */
+.halogen { background-color: #79a64e; }
+
+/* Group 18: Noble Gases - Dark Green */
+.noble-gas { background-color: #38761d; }
+
+/* Lanthanides & Actinides (The separate block) */
+.lanthanide, .lanthanide-placeholder { background-color: #9370db; } /* Lavender/Darker Purple */
+.actinide, .actinide-placeholder { background-color: #5c415c; } /* Darker Purple/Plum */
+
+
+/* --- Lanthanide/Actinide Block Styling --- */
+
+.lanthanide-actinide-block {
+    margin-top: 30px;
+    width: 95vw;
+    max-width: 1000px; /* Make this block slightly narrower for alignment */
+    /* Use grid to align the secondary block relative to the main block */
+    display: grid;
+    /* 15 elements in a row, plus a gap on the left. Total 18-column grid */
+    grid-template-columns: repeat(18, 1fr);
+    gap: 3px;
+    align-items: center;
+}
+
+.lanthanide-actinide-block .row {
+    grid-column: 4 / span 15; /* Start L-A block at column 4 and span 15 columns */
+    display: grid;
+    grid-template-columns: repeat(15, 1fr);
+    gap: 3px;
+}
+
+/* Labels on the left of the L-A block */
+.label-row {
+    grid-column: 1 / span 3; /* Occupy the first three columns */
+    display: flex;
+    flex-direction: column;
+    justify-content: space-around;
+    align-self: start;
+    padding-top: 10px;
+}
+
+.lanthanide-label, .actinide-label {
+    font-size: 12px;
+    padding: 15px 0;
+    text-align: right;
+}
+
+.lanthanides-row {
+    grid-row: 2; /* Place lanthanides on the second row of the container */
+}
+
+.actinides-row {
+    grid-row: 3; /* Place actinides on the third row of the container */
+}
+
+/* Element style for the separate block - make sure they inherit the element styling */
+.lanthanide, .actinide {
+    font-size: 16px; /* Slightly larger text for the separate block */
+}
